@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="Muhamat Mardi Arifian (Ipan), creative editor dan digital creator dari Tanjungpinang.">
+<meta property="og:title" content="Ipan — Creative Portfolio">
+<meta property="og:description" content="Creative editor, visual storyteller, and digital creator.">
+<title>Ipan — Creative Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080b12;
+  --panel:#101622;
+  --text:#f4f6fb;
+  --muted:#929bad;
+  --blue:#67a5ff;
+  --line:rgba(255,255,255,.1);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+a {color:inherit;text-decoration:none}
+.container {width:min(1120px,88%);margin:auto}
+nav {
+  position:sticky;top:0;z-index:10;
+  background:rgba(8,11,18,.85);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner {
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;
+}
+.logo {
+  font-family:'Space Grotesk';font-size:23px;
+  font-weight:700;letter-spacing:-1px;
+}
+.logo span {color:var(--blue)}
+.nav-links {display:flex;gap:30px;color:var(--muted);font-size:14px}
+.nav-links a:hover {color:white}
+.menu-btn {display:none;background:none;color:white;border:0;font-size:25px}
+.hero {
+  min-height:650px;display:grid;
+  grid-template-columns:1.15fr .85fr;
+  align-items:center;gap:30px;padding:80px 0;
+}
+.eyebrow {
+  color:var(--blue);font-size:12px;
+  letter-spacing:3px;font-weight:700;
+}
+h1 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(48px,7vw,88px);
+  line-height:1.02;letter-spacing:-5px;
+  margin:25px 0;
+}
+h1 span {
+  background:linear-gradient(100deg,#fff,#72aaff);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+}
+.hero p {color:var(--muted);font-size:17px;line-height:1.9;max-width:520px}
+.actions {display:flex;gap:14px;margin-top:35px;flex-wrap:wrap}
+.btn {
+  padding:14px 22px;border-radius:8px;
+  font-weight:700;font-size:14px;
+  transition:.25s;display:inline-block;
+}
+.primary {background:var(--blue);color:#07101d}
+.primary:hover {transform:translateY(-4px);box-shadow:0 10px 30px #448cff44}
+.secondary {border:1px solid var(--line)}
+.secondary:hover {border-color:var(--blue)}
+.art {
+  min-height:410px;position:relative;
+  display:grid;place-items:center;
+}
+.orbit {
+  width:320px;height:320px;border-radius:50%;
+  border:1px solid #6ba7ff44;
+  display:grid;place-items:center;
+  animation:spin 25s linear infinite;
+  position:relative;
+}
+.orbit:before,.orbit:after {
+  content:"";position:absolute;border-radius:50%;
+  border:1px solid #6ba7ff33;
+}
+.orbit:before {inset:30px}
+.orbit:after {inset:65px}
+.core {
+  width:165px;height:165px;border-radius:50%;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#80b5ff,#244d91 55%,#111b30);
+  box-shadow:0 0 100px #438dff55;
+  font-family:'Space Grotesk';font-size:75px;
+  font-weight:700;animation:float 4s ease-in-out infinite;
+}
+.dot {
+  position:absolute;width:12px;height:12px;
+  border-radius:50%;background:#85baff;
+  box-shadow:0 0 20px #85baff;
+}
+.dot.one {top:28px;left:60px}
+.dot.two {right:15px;bottom:85px}
+.art-label {
+  position:absolute;bottom:20px;right:0;
+  color:var(--muted);font-size:11px;letter-spacing:2px;
+}
+@keyframes spin {to{transform:rotate(360deg)}}
+@keyframes float {50%{transform:translateY(-12px)}}
+section {padding:100px 0}
+.section-label {
+  color:var(--blue);font-size:12px;
+  font-weight:700;letter-spacing:3px;
+}
+.section-title {
+  font-family:'Space Grotesk';font-size:clamp(32px,5vw,48px);
+  letter-spacing:-2px;margin:15px 0 20px;
+}
+.about-grid {
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:55px;align-items:center;
+}
+.about-copy {color:var(--muted);line-height:2;font-size:15px}
+.stats {
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.stat {
+  padding:25px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;
+}
+.stat strong {
+  font-family:'Space Grotesk';font-size:35px;color:var(--blue);
+}
+.stat p {font-size:13px;color:var(--muted);margin-top:8px}
+.skills {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.skill,.project {
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:28px;transition:.3s;
+}
+.skill:hover,.project:hover {
+  transform:translateY(-6px);border-color:#67a5ff77;
+}
+.skill-icon {font-size:28px;margin-bottom:20px}
+.skill h3,.project h3 {font-family:'Space Grotesk';margin-bottom:12px}
+.skill p,.project p {color:var(--muted);font-size:14px;line-height:1.8}
+.project-grid {
+  display:grid;grid-template-columns:repeat(2,1fr);gap:20px;
+}
+.project-art {
+  height:190px;border-radius:10px;margin-bottom:22px;
+  display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(circle at 30% 30%,#345b91,#131c30 65%,#080b12);
+}
+.project-art span {
+  font-family:'Space Grotesk';font-size:48px;
+  font-weight:700;color:#ffffffcc;
+}
+.project:nth-child(2) .project-art {
+  background:radial-gradient(circle at 70% 20%,#6d477e,#1d1832 65%,#080b12);
+}
+.project:nth-child(3) .project-art {
+  background:radial-gradient(circle at 30% 30%,#477d77,#142b30 65%,#080b12);
+}
+.project:nth-child(4) .project-art {
+  background:radial-gradient(circle at 70% 20%,#8c6841,#30251a 65%,#080b12);
+}
+.tag {
+  display:inline-block;color:var(--blue);
+  font-size:11px;letter-spacing:1px;margin-top:18px;
+}
+.timeline {
+  border-left:1px solid #477bb9;
+  margin:30px 0 0 8px;padding-left:28px;
+}
+.timeline-item {position:relative;margin-bottom:35px}
+.timeline-item:before {
+  content:"";position:absolute;left:-34px;top:5px;
+  width:11px;height:11px;border-radius:50%;background:var(--blue);
+}
+.timeline-item small {color:var(--blue);letter-spacing:1px}
+.timeline-item h3 {font-family:'Space Grotesk';margin:8px 0}
+.timeline-item p {color:var(--muted);font-size:14px;line-height:1.8}
+.contact {
+  text-align:center;padding:80px 30px;
+  background:linear-gradient(130deg,#111d31,#101522);
+  border:1px solid var(--line);border-radius:20px;
+}
+.contact p {color:var(--muted);margin:18px auto 28px;line-height:1.8}
+footer {
+  padding:30px 0;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12px;margin-top:80px;
+}
+.footer-inner {display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.reveal {opacity:0;transform:translateY(25px);transition:.8s}
+.reveal.show {opacity:1;transform:translateY(0)}
+@media(max-width:750px) {
+  .nav-links {
+    display:none;position:absolute;top:76px;left:0;width:100%;
+    padding:25px 6%;background:#101622;
+    flex-direction:column;gap:22px;
+  }
+  .nav-links.open {display:flex}
+  .menu-btn {display:block}
+  .hero {grid-template-columns:1fr;padding:75px 0 45px;min-height:auto}
+  h1 {letter-spacing:-3px}
+  .art {min-height:340px}
+  .orbit {width:270px;height:270px}
+  .core {width:140px;height:140px;font-size:65px}
+  section {padding:75px 0}
+  .about-grid,.skills,.project-grid {grid-template-columns:1fr}
+  .stats {gap:10px}
+  .stat {padding:20px}
+  .stat strong {font-size:29px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {animation:none!important;scroll-behavior:auto!important;transition:none!important}
+  .reveal {opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="#">IPAN<span>.</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Expertise</a>
+      <a href="#work">Portfolio</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<main>
+<div class="container">
+  <header class="hero">
+    <div class="reveal">
+      <div class="eyebrow">CREATIVE PORTFOLIO · 2026</div>
+      <h1>Ideas into<br><span>Visual Stories.</span></h1>
+      <p>
+        Halo, saya <strong>Muhamat Mardi Arifian</strong>, dikenal sebagai Ipan.
+        Seorang editor dan creative enthusiast dari Tanjungpinang, Indonesia.
+        Saya tertarik menciptakan karya visual dan mengeksplorasi ide kreatif.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#work">Explore My Work ↗</a>
+        <a class="btn secondary" href="https://www.instagram.com/mhmdarifian/" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="art reveal">
+      <div class="orbit">
+        <div class="dot one"></div>
+        <div class="dot two"></div>
+        <div class="core">I.</div>
+      </div>
+      <div class="art-label">CREATIVE MIND · VISUAL THINKER</div>
+    </div>
+  </header>
+
+  <section id="about" class="reveal">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">01 / ABOUT ME</div>
+        <h2 class="section-title">A little about<br>who I am.</h2>
+        <p class="about-copy">
+          Saya adalah seseorang yang memiliki ketertarikan pada dunia kreatif,
+          khususnya editing dan pengembangan konten visual.
+          Sejak 2019, saya terus mendalami dunia kreatif, belajar dari proses,
+          mencoba hal baru, dan mengembangkan kemampuan.
+          <br><br>
+          Bagi saya, setiap ide memiliki cerita. Saya ingin mengubah ide tersebut
+          menjadi karya visual yang menarik, komunikatif, dan memiliki karakter.
+        </p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>2019</strong><p>Awal perjalanan kreatif</p></div>
+        <div class="stat"><strong>01</strong><p>Personal creative identity</p></div>
+        <div class="stat"><strong>Visual</strong><p>Creative interest</p></div>
+        <div class="stat"><strong>ID</strong><p>Tanjungpinang, Indonesia</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="section-label">02 / WHAT I DO</div>
+    <h2 class="section-title">Creative expertise.</h2>
+    <p class="about-copy" style="margin-bottom:30px">
+      Bidang kreatif yang menjadi fokus dan minat pengembangan saya.
+    </p>
+    <div class="skills">
+      <article class="skill">
+        <div class="skill-icon">◈</div>
+        <h3>Video Editing</h3>
+        <p>Mengolah footage menjadi cerita visual dengan alur dan suasana yang menarik.</p>
+      </article>
+      <article class="skill">
+        <div class="skill-icon">✳</div>
+        <h3>Visual Content</h3>
+        <p>Mengeksplorasi konsep visual untuk menyampaikan pesan secara kreatif.</p>
+      </article>
+      <article class="skill">
+        <div class="skill-icon">⌘</div>
+        <h3>Digital Creativity</h3>
+        <p>Mengembangkan ide dan mengeksplorasi berbagai peluang di industri digital.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="work" class="reveal">
+    <div class="section-label">03 / SELECTED WORK</div>
+    <h2 class="section-title">A space for my work.</h2>
+    <p class="about-copy" style="margin-bottom:30px">
+      Beberapa kategori karya yang akan saya tampilkan di sini.
+      Galeri ini akan diperbarui seiring bertambahnya proyek.
+    </p>
+    <div class="project-grid">
+      <article class="project">
+        <div class="project-art"><span>01 / EDIT</span></div>
+        <h3>Video Editing</h3>
+        <p>Kumpulan eksplorasi editing video dan storytelling visual.</p>
+        <span class="tag">VIDEO · EDITING</span>
+      </article>
+      <article class="project">
+        <div class="project-art"><span>02 / DESIGN</span></div>
+        <h3>Visual Design</h3>
+        <p>Eksperimen desain, komposisi, dan identitas visual.</p>
+        <span class="tag">DESIGN · VISUAL</span>
+      </article>
+      <article class="project">
+        <div class="project-art"><span>03 / SOCIAL</span></div>
+        <h3>Social Media Content</h3>
+        <p>Eksplorasi ide konten dan komunikasi kreatif di platform digital.</p>
+        <span class="tag">CONTENT · DIGITAL</span>
+      </article>
+      <article class="project">
+        <div class="project-art"><span>04 / IDEAS</span></div>
+        <h3>Creative Experiments</h3>
+        <p>Ruang untuk berbagai eksperimen dan eksplorasi ide baru.</p>
+        <span class="tag">EXPLORATION · IDEAS</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="journey" class="reveal">
+    <div class="section-label">04 / MY JOURNEY</div>
+    <h2 class="section-title">Always learning,<br>always creating.</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <small>2019 — NOW</small>
+        <h3>Creative Journey</h3>
+        <p>Mulai mendalami dunia kreatif dan terus mengeksplorasi kemampuan visual serta digital.</p>
+      </div>
+      <div class="timeline-item">
+        <small>2020 — 2023</small>
+        <h3>Digital Business Experience</h3>
+        <p>Mengelola usaha online di bidang game, termasuk jual beli akun, top-up, dan layanan game.</p>
+      </div>
+      <div class="timeline-item">
+        <small>2026 — FUTURE</small>
+        <h3>Growing Forward</h3>
+        <p>Terus mengembangkan kemampuan dan membangun perjalanan profesional di industri kreatif.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="contact">
+      <div class="section-label">05 / LET'S CONNECT</div>
+      <h2 class="section-title">Have an idea?<br>Let's create it.</h2>
+      <p>Terbuka untuk koneksi, kolaborasi, dan kesempatan baru di dunia kreatif.</p>
+      <a class="btn primary" href="https://www.instagram.com/mhmdarifian/" target="_blank" rel="noopener">Connect on Instagram ↗</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 Muhamat Mardi Arifian · IPAN</span>
+    <span>Designed with creativity.</span>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
